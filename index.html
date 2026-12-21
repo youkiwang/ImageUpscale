@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImageUpscale · 图片超分</title>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="brand">ImageUpscale</p>
+        <h1>图片超分</h1>
+        <p>在浏览器中用 ESRGAN 放大图片，原图留在设备上。</p>
+      </header>
+
+      <form id="controls">
+        <div class="file-control">
+          <label for="file">选择图片</label>
+          <input id="file" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-describedby="file-hint">
+          <small id="file-hint">JPG、PNG、WebP，最大 20 MB</small>
+        </div>
+        <fieldset id="scales">
+          <legend>放大倍率</legend>
+          <div class="scale-options">
+            <label><input type="radio" name="scale" value="2" checked> 2×</label>
+            <label><input type="radio" name="scale" value="4"> 4×</label>
+          </div>
+        </fieldset>
+        <button id="run" type="submit" disabled>开始放大</button>
+      </form>
+
+      <div class="previews">
+        <figure>
+          <figcaption>原图 <span id="source-size"></span></figcaption>
+          <div class="preview"><img id="source" alt="原图预览" hidden></div>
+        </figure>
+        <figure>
+          <figcaption>放大结果 <span id="output-size"></span></figcaption>
+          <div class="preview"><img id="output" alt="放大结果预览" hidden></div>
+        </figure>
+      </div>
+      <footer>
+        <p id="status" role="status"></p>
+        <p id="error" role="alert" hidden></p>
+        <a id="download" hidden>下载 PNG</a>
+      </footer>
+    </main>
+  </body>
+</html>
